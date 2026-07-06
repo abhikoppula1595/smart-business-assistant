@@ -1,0 +1,14 @@
+Restaurant Name: Joe's Restaurant
+
+Business Hours:
+Monday-Friday: 9 AM - 10 PM
+Saturday-Sunday: 10 AM - 11 PM
+
+Menu:
+Cheese Burger - $10
+Veggie Burger - $9
+French Fries - $4
+Coke - $2
+
+Special:
+Tuesday Burger Combo - $12
