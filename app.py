@@ -2,7 +2,7 @@ from models.llm import generate_answer
 from rag.vector_store import create_faiss_index, search_index
 from rag.embeddings import create_embeddings
 from rag.splitter import split_text_into_chunks
-from rag.loader import load_business_data
+from rag.loader import load_all_documents
 from fastapi import FastAPI
 
 
@@ -10,7 +10,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 app = FastAPI()
 
-restaurant_data = load_business_data("businesses/restaurant/restaurant_info.txt")
+restaurant_data = load_all_documents("businesses/restaurant")
 
 chunks = split_text_into_chunks(restaurant_data)
 
@@ -22,6 +22,10 @@ index = create_faiss_index(chunk_embeddings)
 @app.get("/")
 def home():
     return {"message": "Smart Business Assistant RAG API is running"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
 
 
 @app.get("/ask")
